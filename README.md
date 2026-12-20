@@ -130,6 +130,8 @@ generateDocumentation({
 });
 ```
 
+When calling the JavaScript API from a package directory in a monorepo, set `buildOptions.repo.directory` to that directory's path from the repository root (for example, `'packages/utils'`). For example, an input file of `'./src/index.ts'` will link to `packages/utils/src/index.ts` in the repository.
+
 <!-- TSDOC_START -->
 
 ## :toolbox: Functions
@@ -154,7 +156,7 @@ Returns:
 
 An array of documentation entries
 
-[:link: Source](https://github.com/peterpeterparker/tsdoc-markdown/tree/main/src/lib/docs.ts#L604)
+[:link: Source](https://github.com/peterpeterparker/tsdoc-markdown/tree/main/src/lib/docs.ts#L601)
 
 ### :gear: generateDocumentation
 
