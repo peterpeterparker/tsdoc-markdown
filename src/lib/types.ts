@@ -55,6 +55,8 @@ export interface RepoOptions {
   url: string;
   // Default: "main" branch
   branch?: string;
+  // Path from the repository root to the directory where the generator runs
+  directory?: string;
 }
 
 /**

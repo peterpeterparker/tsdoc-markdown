@@ -39,4 +39,23 @@ describe('markdown', () => {
       `[:link: Source](https://github.com/peterpeterparker/tsdoc-markdown/tree/main/src/test/mock.ts#L${line})`
     );
   });
+
+  it('should include the repository directory in markdown source links', () => {
+    const doc = buildDocumentation({
+      inputFiles: ['./src/test/mock.ts'],
+      options: {
+        repo: {
+          url: 'https://github.com/example/monorepo/',
+          branch: 'release/v2',
+          directory: 'packages/widget/'
+        }
+      }
+    });
+
+    const markdown = documentationToMarkdown({entries: doc});
+
+    expect(markdown).toContain(
+      '[:link: Source](https://github.com/example/monorepo/tree/release/v2/packages/widget/src/test/mock.ts#L35)'
+    );
+  });
 });

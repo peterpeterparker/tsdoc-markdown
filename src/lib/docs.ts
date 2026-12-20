@@ -1,4 +1,4 @@
-import {relative, resolve} from 'node:path/posix';
+import {join, relative, resolve} from 'node:path/posix';
 import type {
   ArrowFunction,
   CompilerOptions,
@@ -576,15 +576,12 @@ const buildSource = ({
     return {fileName};
   }
 
-  const {url: repoUrl, branch} = repo;
+  const {url: repoUrl, branch, directory} = repo;
 
   const {line} = sourceFile.getLineAndCharacterOfPosition(node.getStart());
   const filePath = relative(process.cwd(), sourceFile.fileName);
-
-  const url = `${repoUrl.replace(/\/+$/, '')}/tree/${branch ?? 'main'}/${filePath.replace(
-    /^\.\.\//,
-    ''
-  )}#L${line + 1}`;
+  const sourcePath = directory ? join(directory, filePath) : filePath.replace(/^\.\.\//, '');
+  const url = `${repoUrl.replace(/\/+$/, '')}/tree/${branch ?? 'main'}/${sourcePath}#L${line + 1}`;
 
   return {
     fileName,
